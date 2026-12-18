@@ -65,7 +65,7 @@ try {
                             <td class="num-col amount-riel"><?= e($row['Amount_Riel']) ?></td>
                             <td class="muted-cell"><?= ($row['Description'] !== null && $row['Description'] !== '') ? e($row['Description']) : '-' ?></td>
                             <td class="date-cell"><?= e(format_date_only($row['create_date'] ?? null)) ?></td>
-                            <td class="action-cell"><?= render_row_actions($numericId) ?></td>
+                            <td class="action-cell"><?= render_row_actions($numericId, (string)$row['ProductName']) ?></td>
                         </tr>
                     <?php endforeach; ?>
                 </tbody>

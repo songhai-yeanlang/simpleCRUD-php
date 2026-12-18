@@ -249,6 +249,72 @@ textarea {
     color: var(--danger);
 }
 
+/* Solid danger button (Modal confirm Yes) */
+.btn-danger-solid {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background-color: var(--danger);
+    border: 1px solid var(--danger);
+    color: #ffffff;
+    font-size: 0.8125rem;
+    font-weight: 500;
+    padding: 0.4375rem 1.125rem;
+    border-radius: var(--radius-md);
+    cursor: pointer;
+    transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.btn-danger-solid:hover,
+.btn-danger-solid:focus-visible {
+    background-color: var(--danger-hover);
+    border-color: var(--danger-hover);
+    color: #ffffff;
+}
+
+/* Clean Yes/No Delete Modal */
+.delete-modal-dialog {
+    max-width: 390px;
+}
+
+.delete-modal-content {
+    background-color: var(--bg-surface);
+    border: 1px solid var(--border-hairline);
+    border-radius: 12px;
+    box-shadow: 0 12px 32px rgba(15, 23, 42, 0.12);
+    overflow: hidden;
+}
+
+.delete-modal-body {
+    padding: 1.375rem 1.5rem 1rem;
+}
+
+.delete-modal-title {
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--ink-primary);
+    margin: 0 0 0.5rem;
+}
+
+.delete-modal-text {
+    font-size: 0.875rem;
+    color: var(--ink-secondary);
+    margin: 0;
+}
+
+.delete-modal-text strong {
+    color: var(--ink-primary);
+    font-weight: 600;
+}
+
+.delete-modal-actions {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.875rem 1.5rem 1.25rem;
+}
+
 /* Clean flat table */
 .clean-table {
     width: 100%;
@@ -576,6 +642,7 @@ textarea {
 .btn-ghost:focus-visible,
 .btn-edit:focus-visible,
 .btn-danger-ghost:focus-visible,
+.btn-danger-solid:focus-visible,
 .app-nav-link:focus-visible,
 .app-brand:focus-visible,
 .app-toast-close:focus-visible {

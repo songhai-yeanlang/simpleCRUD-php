@@ -86,9 +86,9 @@ function fetch_all_products(mysqli $connection): array
     return $rows;
 }
 
-function render_row_actions(int $productId): string
+function render_row_actions(int $productId, string $productName = ''): string
 {
-    $csrf = e(csrf_token());
+    $safeName = e($productName);
     return '<div class="action-group">'
         . '<a href="index.php?page=editproduct&amp;id=' . $productId . '" class="btn-icon btn-edit" title="Edit" aria-label="Edit product">'
         . '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'
@@ -96,16 +96,14 @@ function render_row_actions(int $productId): string
         . '<path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path>'
         . '</svg>'
         . '</a>'
-        . '<form method="post" action="index.php?page=deleteproduct" class="d-inline" onsubmit="return confirm(\'Are you sure you want to delete this product?\');">'
-        . '<input type="hidden" name="csrf_token" value="' . $csrf . '">'
-        . '<input type="hidden" name="id" value="' . $productId . '">'
-        . '<button type="submit" class="btn-icon btn-danger-ghost" title="Delete" aria-label="Delete product">'
+        . '<button type="button" class="btn-icon btn-danger-ghost" title="Delete" aria-label="Delete product"'
+        . ' data-bs-toggle="modal" data-bs-target="#deleteModal"'
+        . ' data-product-id="' . $productId . '" data-product-name="' . $safeName . '">'
         . '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'
         . '<polyline points="3 6 5 6 21 6"></polyline>'
         . '<path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path>'
         . '</svg>'
         . '</button>'
-        . '</form>'
         . '</div>';
 }
 
@@ -272,7 +270,47 @@ $flash = get_flash();
         </script>
     <?php endif; ?>
 
+    <div class="modal fade" id="deleteModal" tabindex="-1" aria-labelledby="deleteModalTitle" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered delete-modal-dialog">
+            <div class="modal-content delete-modal-content">
+                <div class="modal-body delete-modal-body">
+                    <h2 class="delete-modal-title" id="deleteModalTitle">Delete Product</h2>
+                    <p class="delete-modal-text">
+                        Are you sure you want to delete <strong id="deleteModalProductName">this product</strong>?
+                    </p>
+                </div>
+                <div class="delete-modal-actions">
+                    <button type="button" class="btn-ghost" data-bs-dismiss="modal">No</button>
+                    <form method="post" action="index.php?page=deleteproduct" class="d-inline">
+                        <input type="hidden" name="csrf_token" value="<?= e(csrf_token()) ?>">
+                        <input type="hidden" name="id" id="deleteModalProductId" value="">
+                        <button type="submit" class="btn-danger-solid">Yes</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
     <script src="./js/bootstrap.bundle.js"></script>
+    <script>
+        (function () {
+            var deleteModal = document.getElementById('deleteModal');
+            if (!deleteModal) return;
+            deleteModal.addEventListener('show.bs.modal', function (event) {
+                var trigger = event.relatedTarget;
+                if (!trigger) return;
+                var idInput = document.getElementById('deleteModalProductId');
+                var nameEl = document.getElementById('deleteModalProductName');
+                if (idInput) {
+                    idInput.value = trigger.getAttribute('data-product-id') || '';
+                }
+                if (nameEl) {
+                    var name = trigger.getAttribute('data-product-name');
+                    nameEl.textContent = name ? '"' + name + '"' : 'this product';
+                }
+            });
+        })();
+    </script>
 </body>
 
 </html>
